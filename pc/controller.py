@@ -9,6 +9,7 @@ from library import Library, Presenter
 from protocol import BUTTONS, KEYS, state_for
 from serial_link import SerialLink, parse_reply
 
+import gettext
 
 class App:
     def __init__(self, root, library=None):
@@ -29,27 +30,27 @@ class App:
         self.last_retry_log = 0
         self.closed = False
         self.port = tk.StringVar(value=self.library.port)
-        self.pc_status = tk.StringVar(value="PC → ESP32: débrancher")
-        self.switch_status = tk.StringVar(value="Switch: état de la connection")
-        self.file_status = tk.StringVar(value="Bibliothèque amiibo: état de la connection")
-        self.operation = tk.StringVar(value="Connecter le ESP32 pour présenter un amiibo.")
-        self.folder = tk.StringVar(value=self.library.folder or "Sélectionner un fichier .bin")
+        self.pc_status = tk.StringVar(value=_("PC → ESP32: desconectado"))
+        self.switch_status = tk.StringVar(value=_("Switch: estado desconocido"))
+        self.file_status = tk.StringVar(value=_("Archivo presentado: estado desconocido"))
+        self.operation = tk.StringVar(value=_("Conecta el ESP32 para presentar un amiibo."))
+        self.folder = tk.StringVar(value=self.library.folder or _("Selecciona una carpeta con archivos .bin"))
         self.search = tk.StringVar()
         self.count = tk.StringVar()
-        root.title("ESP32 · Manette et bibliothèque amiibo")
+        root.title(_("ESP32 · Mando y biblioteca amiibo"))
         root.geometry("1050x800")
         root.minsize(850, 770)
         main = ttk.Frame(root, padding=12)
         main.pack(fill="both", expand=True)
         connection = ttk.Frame(main)
         connection.pack(fill="x")
-        ttk.Label(connection, text="Ports").pack(side="left")
+        ttk.Label(connection, text=_("Puerto")).pack(side="left")
         self.port_box = ttk.Combobox(connection, textvariable=self.port, width=16)
         self.port_box.pack(side="left", padx=6)
-        ttk.Button(connection, text="Rafraichir", command=self.refresh_ports).pack(side="left")
-        self.connect_button = ttk.Button(connection, text="Connexion", command=self.connect)
+        ttk.Button(connection, text=_("Buscar puertos"), command=self.refresh_ports).pack(side="left")
+        self.connect_button = ttk.Button(connection, text=_("Conectar"), command=self.connect)
         self.connect_button.pack(side="left", padx=6)
-        ttk.Button(connection, text="Déconnexion", command=self.disconnect).pack(side="left")
+        ttk.Button(connection, text=_("Desconectar"), command=self.disconnect).pack(side="left")
         for variable in (self.pc_status, self.switch_status, self.file_status):
             ttk.Label(main, textvariable=variable, wraplength=960).pack(anchor="w", pady=2)
         panels = ttk.Frame(main)
@@ -57,7 +58,7 @@ class App:
         panels.columnconfigure(0, weight=1)
         panels.columnconfigure(1, weight=2)
         panels.rowconfigure(0, weight=1)
-        controls = ttk.LabelFrame(panels, text="Manette", padding=8)
+        controls = ttk.LabelFrame(panels, text=_("Mando"), padding=8)
         controls.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
         for column in range(5):
             controls.columnconfigure(column, weight=1)
@@ -73,27 +74,27 @@ class App:
             slider.set(2048)
             slider.grid(row=4 + i, column=1, columnspan=4, sticky="ew")
             self.sliders[key] = slider
-        ttk.Button(controls, text="Relâcer / Centrer", command=self.release_all).grid(
+        ttk.Button(controls, text=_("Soltar / centrar"), command=self.release_all).grid(
             row=8, column=0, columnspan=3, sticky="ew", pady=10)
         ttk.Button(controls, text="L + R", command=self.grip).grid(row=8, column=3, columnspan=2)
-        ttk.Label(controls, text="Flèches: pavé directionnel · Z/X: B/A · Q/W: L/R\n"
-                  "Al escribir o salir de la ventana se liberan los controles.",
+        ttk.Label(controls, text=_("Flechas: cruceta · Z/X: B/A · Q/W: L/R\n")
+                  _("Al escribir o salir de la ventana se liberan los controles."),
                   wraplength=340).grid(row=9, column=0, columnspan=5, sticky="w")
-        browser = ttk.LabelFrame(panels, text="Biblioteca amiibo", padding=8)
+        browser = ttk.LabelFrame(panels, text=_("Biblioteca amiibo"), padding=8)
         browser.grid(row=0, column=1, sticky="nsew")
         folder_bar = ttk.Frame(browser)
         folder_bar.pack(fill="x")
-        ttk.Button(folder_bar, text="Elegir carpeta…", command=self.choose_folder).pack(side="left")
-        ttk.Button(folder_bar, text="Actualizar", command=self.refresh_library).pack(side="left", padx=6)
+        ttk.Button(folder_bar, text=_("Elegir carpeta…"), command=self.choose_folder).pack(side="left")
+        ttk.Button(folder_bar, text=_("Actualizar"), command=self.refresh_library).pack(side="left", padx=6)
         ttk.Label(browser, textvariable=self.folder, wraplength=500).pack(anchor="w", pady=5)
-        ttk.Label(browser, text="Buscar por nombre, archivo o subcarpeta").pack(anchor="w")
+        ttk.Label(browser, text=_("Buscar por nombre, archivo o subcarpeta")).pack(anchor="w")
         self.search_box = ttk.Entry(browser, textvariable=self.search)
         self.search_box.pack(fill="x", pady=(0, 5))
         listing = ttk.Frame(browser)
         listing.pack(fill="both", expand=True)
         self.tree = ttk.Treeview(listing, columns=("name", "file"), show="headings", selectmode="browse", height=10)
-        self.tree.heading("name", text="Nombre")
-        self.tree.heading("file", text="Ruta del archivo")
+        self.tree.heading("name", text=_("Nombre"))
+        self.tree.heading("file", text=_("Ruta del archivo"))
         self.tree.column("name", width=180, minwidth=100)
         self.tree.column("file", width=220, minwidth=100)
         self.tree.pack(side="left", fill="both", expand=True)
@@ -106,19 +107,19 @@ class App:
         ttk.Label(browser, textvariable=self.count).pack(anchor="w", pady=3)
         actions = ttk.Frame(browser)
         actions.pack(fill="x", pady=4)
-        self.present_button = ttk.Button(actions, text="Presentar", command=self.present_selected)
+        self.present_button = ttk.Button(actions, text=_("Presentar"), command=self.present_selected)
         self.present_button.pack(side="left")
-        self.remove_button = ttk.Button(actions, text="Retirar", command=self.remove)
+        self.remove_button = ttk.Button(actions, text=_("Retirar"), command=self.remove)
         self.remove_button.pack(side="left", padx=4)
-        self.repeat_button = ttk.Button(actions, text="Volver a presentar", command=self.repeat)
+        self.repeat_button = ttk.Button(actions, text=_("Volver a presentar"), command=self.repeat)
         self.repeat_button.pack(side="left")
-        ttk.Button(browser, text="Cambiar nombre…", command=self.rename).pack(anchor="w", pady=4)
-        ttk.Label(browser, text="Doble clic para presentar. Cambiar nombre no modifica el .bin.",
+        ttk.Button(browser, text=_("Cambiar nombre…"), command=self.rename).pack(anchor="w", pady=4)
+        ttk.Label(browser, text=_("Doble clic para presentar. Cambiar nombre no modifica el .bin."),
                   wraplength=500).pack(anchor="w")
         ttk.Label(main, textvariable=self.operation, wraplength=960).pack(anchor="w", pady=4)
-        ttk.Label(main, text="Presentado significa cargado en el ESP32; no confirma una lectura del juego.",
+        ttk.Label(main, text=_("Presentado significa cargado en el ESP32; no confirma una lectura del juego."),
                   wraplength=960).pack(anchor="w")
-        diagnostics = ttk.LabelFrame(main, text="Actividad", padding=4)
+        diagnostics = ttk.LabelFrame(main, text=_("Actividad"), padding=4)
         diagnostics.pack(fill="x", pady=(8, 0))
         self.log = tk.Text(diagnostics, height=5, state="disabled", wrap="word")
         self.log.pack(fill="x")
@@ -138,14 +139,14 @@ class App:
         try:
             self.library.save()
         except OSError as exc:
-            self.show_error("No se pudieron guardar las preferencias: " + str(exc))
+            self.show_error(_("No se pudieron guardar las preferencias: ") + str(exc))
 
     def refresh_ports(self):
         try:
             from serial.tools import list_ports
             self.port_box["values"] = [p.device for p in list_ports.comports()]
         except ImportError:
-            self.append("Instala pyserial: python -m pip install -r pc/requirements.txt")
+            self.append(_("Instala pyserial: python -m pip install -r pc/requirements.txt"))
 
     def selected(self):
         selection = self.tree.selection()
@@ -168,7 +169,7 @@ class App:
                              values=(self.library.name(path), self.library.relative_path(path)))
             if path == previous:
                 self.tree.selection_set(iid)
-        self.count.set(f"{len(entries)} archivo(s) · doble clic para presentar")
+        self.count.set(f"{len(entries)}" _("archivo(s) · doble clic para presentar") )
         self.update_buttons()
 
     def choose_folder(self):
@@ -186,7 +187,7 @@ class App:
         if path is None:
             return
         self.release_all()
-        name = simpledialog.askstring("Nombre de amiibo", "Nombre visible (vacío restaura el original):",
+        name = simpledialog.askstring(_("Nombre de amiibo"), _("Nombre visible (vacío restaura el original):"),
                                       initialvalue=self.library.name(path), parent=self.root)
         if name is not None:
             try:
@@ -224,18 +225,18 @@ class App:
     def presentation_changed(self):
         model = self.presenter
         if model.loaded is None:
-            label = "estado desconocido"
+            label = _("estado desconocido")
         elif not model.loaded:
-            label = "ninguno"
+            label = _("ninguno")
         elif model.path is not None:
             label = self.library.name(model.path)
         else:
-            label = "hay un archivo en el ESP32 (nombre desconocido)"
-        self.file_status.set("Archivo presentado: " + label)
+            label = _("hay un archivo en el ESP32 (nombre desconocido)")
+        self.file_status.set(_("Archivo presentado: ") + label)
         if model.busy:
             self.operation.set(model.phase)
         elif self.ready and not self.operation.get().startswith("Error:"):
-            self.operation.set("Listo. Abre la función amiibo del juego y presenta un archivo.")
+            self.operation.set(_("Listo. Abre la función amiibo del juego y presenta un archivo."))
         self.update_buttons()
 
     def update_buttons(self):
@@ -286,19 +287,19 @@ class App:
             self.last_reply = time.monotonic()
             self.library.port = port.port
             self.save_preferences()
-            self.pc_status.set("PC → ESP32: esperando respuesta…")
+            self.pc_status.set(_("PC → ESP32: esperando respuesta…"))
             self.connect_button["state"] = "disabled"
             self.send({"cmd": "status"})
         except Exception as exc:
             if port is not None:
                 port.close()
             self.disconnect()
-            self.show_error("Conexión: " + str(exc))
+            self.show_error(_("Conexión: ") + str(exc))
 
     def send(self, command, callback=None):
         if self.link is None:
             if callback:
-                callback({"ok": False, "message": "Conecta primero el ESP32."})
+                callback({"ok": False, "message": _("Conecta primero el ESP32.")})
             return
         self.seq = self.seq % 2147483646 + 1
         try:
@@ -308,7 +309,7 @@ class App:
                 self.append(f"PC → {command['cmd']} #{self.seq}")
         except Exception as exc:
             self.disconnect()
-            self.show_error("Error serie: " + str(exc))
+            self.show_error(_("Error serie: ") + str(exc))
 
     def disconnect(self):
         link, self.link = self.link, None
@@ -321,9 +322,9 @@ class App:
         self.presenter.reset()
         if link:
             link.close()
-        self.pc_status.set("PC → ESP32: desconectado")
-        self.switch_status.set("Switch: estado desconocido")
-        self.operation.set("Conecta el ESP32 para presentar un amiibo.")
+        self.pc_status.set(_("PC → ESP32: desconectado"))
+        self.switch_status.set(_("Switch: estado desconocido"))
+        self.operation.set(_("Conecta el ESP32 para presentar un amiibo."))
         self.connect_button["state"] = "normal"
 
     def handle_reply(self, reply):
@@ -337,17 +338,17 @@ class App:
         if kind in ("load", "unload"):
             self.append(f"PC ← {kind} #{reply['id']}: " + ("OK" if reply.get("ok") else "ERROR"))
         self.ready = True
-        self.pc_status.set("PC → ESP32: conectado")
+        self.pc_status.set(_("PC → ESP32: conectado"))
         connected = reply.get("connected") is True
         if self.connected and not connected:
             self.release_all()
         self.connected = connected
-        self.switch_status.set("Switch: " + ("conectada" if connected else "desconectada"))
+        self.switch_status.set("Switch: " + (_("conectada") if connected else _("desconectada")))
         self.presenter.observe(reply)
         if callback:
             callback(reply)
         elif not reply.get("ok") and kind != "state":
-            self.show_error(reply.get("message", "Error del ESP32"))
+            self.show_error(reply.get("message", _("Error del ESP32")))
 
     def tick(self):
         if self.closed:
@@ -361,13 +362,13 @@ class App:
                 continue
             if isinstance(line, Exception):
                 self.disconnect()
-                self.show_error("Conexión interrumpida: " + str(line))
+                self.show_error(_("Conexión interrumpida: ") + str(line))
             elif "@PC " in line:
                 reply = parse_reply(line)
                 if reply is not None:
                     self.handle_reply(reply)
                 else:
-                    self.append("Respuesta serie incompleta o inválida.")
+                    self.append(_("Respuesta serie incompleta o inválida."))
             else:
                 self.append(line)
         now = time.monotonic()
@@ -381,16 +382,16 @@ class App:
             if callback:
                 # Do not blindly retry NFC commands: the first may have succeeded.
                 # Abort this workflow and obtain the current device state instead.
-                callback({"ok": False, "message": f"Sin confirmación de {kind} #{seq}. "
-                          "Consulta el archivo presentado antes de intentarlo de nuevo."})
+                callback({"ok": False, "message": _("Sin confirmación de") f"{kind} #{seq}. ")
+                          _("Consulta el archivo presentado antes de intentarlo de nuevo.")})
                 if self.link:
                     self.send({"cmd": "status"})
             elif now - self.last_retry_log > 2:
-                self.append(f"Sin confirmación de {kind} #{seq}; consultando el estado actual.")
+                self.append(_("Sin confirmación de") f"{kind} #{seq};" _("consultando el estado actual."))
                 self.last_retry_log = now
         if self.link and now - self.last_reply > 3:
             self.disconnect()
-            self.show_error("Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto.")
+            self.show_error(_("Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto."))
         if self.link:
             if self.connected and not any(kind == "state" for kind, _, _ in self.pending.values()):
                 self.send(dict(cmd="state", **state_for(self.pressed, self.axes)))
@@ -401,8 +402,8 @@ class App:
         self.tick_id = self.root.after(50, self.tick)
 
     def show_error(self, message):
-        self.operation.set("Error: " + message)
-        self.append("Error: " + message)
+        self.operation.set(_("Error: ") + message)
+        self.append(_("Error: ") + message)
 
     def append(self, line):
         self.log.configure(state="normal")
@@ -421,5 +422,7 @@ class App:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    t = gettext.translation(root, 'locale')
+    _ = t.gettext
     App(root)
     root.mainloop()
