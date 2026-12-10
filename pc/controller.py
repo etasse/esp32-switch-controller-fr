@@ -29,27 +29,27 @@ class App:
         self.last_retry_log = 0
         self.closed = False
         self.port = tk.StringVar(value=self.library.port)
-        self.pc_status = tk.StringVar(value="PC → ESP32: desconectado")
-        self.switch_status = tk.StringVar(value="Switch: estado desconocido")
-        self.file_status = tk.StringVar(value="Archivo presentado: estado desconocido")
-        self.operation = tk.StringVar(value="Conecta el ESP32 para presentar un amiibo.")
-        self.folder = tk.StringVar(value=self.library.folder or "Selecciona una carpeta con archivos .bin")
+        self.pc_status = tk.StringVar(value="PC → ESP32: débrancher")
+        self.switch_status = tk.StringVar(value="Switch: état de la connection")
+        self.file_status = tk.StringVar(value="Bibliothèque amiibo: état de la connection")
+        self.operation = tk.StringVar(value="Connecter le ESP32 pour présenter un amiibo.")
+        self.folder = tk.StringVar(value=self.library.folder or "Sélectionner un fichier .bin")
         self.search = tk.StringVar()
         self.count = tk.StringVar()
-        root.title("ESP32 · Mando y biblioteca amiibo")
+        root.title("ESP32 · Manette et bibliothèque amiibo")
         root.geometry("1050x800")
         root.minsize(850, 770)
         main = ttk.Frame(root, padding=12)
         main.pack(fill="both", expand=True)
         connection = ttk.Frame(main)
         connection.pack(fill="x")
-        ttk.Label(connection, text="Puerto").pack(side="left")
+        ttk.Label(connection, text="Ports").pack(side="left")
         self.port_box = ttk.Combobox(connection, textvariable=self.port, width=16)
         self.port_box.pack(side="left", padx=6)
-        ttk.Button(connection, text="Buscar puertos", command=self.refresh_ports).pack(side="left")
-        self.connect_button = ttk.Button(connection, text="Conectar", command=self.connect)
+        ttk.Button(connection, text="Rafraichir", command=self.refresh_ports).pack(side="left")
+        self.connect_button = ttk.Button(connection, text="Connexion", command=self.connect)
         self.connect_button.pack(side="left", padx=6)
-        ttk.Button(connection, text="Desconectar", command=self.disconnect).pack(side="left")
+        ttk.Button(connection, text="Déconnexion", command=self.disconnect).pack(side="left")
         for variable in (self.pc_status, self.switch_status, self.file_status):
             ttk.Label(main, textvariable=variable, wraplength=960).pack(anchor="w", pady=2)
         panels = ttk.Frame(main)
@@ -57,7 +57,7 @@ class App:
         panels.columnconfigure(0, weight=1)
         panels.columnconfigure(1, weight=2)
         panels.rowconfigure(0, weight=1)
-        controls = ttk.LabelFrame(panels, text="Mando", padding=8)
+        controls = ttk.LabelFrame(panels, text="Manette", padding=8)
         controls.grid(row=0, column=0, sticky="nsew", padx=(0, 8))
         for column in range(5):
             controls.columnconfigure(column, weight=1)
@@ -73,10 +73,10 @@ class App:
             slider.set(2048)
             slider.grid(row=4 + i, column=1, columnspan=4, sticky="ew")
             self.sliders[key] = slider
-        ttk.Button(controls, text="Soltar / centrar", command=self.release_all).grid(
+        ttk.Button(controls, text="Relâcer / Centrer", command=self.release_all).grid(
             row=8, column=0, columnspan=3, sticky="ew", pady=10)
         ttk.Button(controls, text="L + R", command=self.grip).grid(row=8, column=3, columnspan=2)
-        ttk.Label(controls, text="Flechas: cruceta · Z/X: B/A · Q/W: L/R\n"
+        ttk.Label(controls, text="Flèches: pavé directionnel · Z/X: B/A · Q/W: L/R\n"
                   "Al escribir o salir de la ventana se liberan los controles.",
                   wraplength=340).grid(row=9, column=0, columnspan=5, sticky="w")
         browser = ttk.LabelFrame(panels, text="Biblioteca amiibo", padding=8)
