@@ -422,7 +422,6 @@ class App:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    t = gettext.translation(root, 'locale')
-    _ = t.gettext
+    gettext.install(root)
     App(root)
     root.mainloop()
