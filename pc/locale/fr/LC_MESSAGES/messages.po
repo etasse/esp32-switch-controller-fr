@@ -140,7 +140,7 @@ msgstr "Pour installer pyserial: python -m pip install -r pc/requirements.txt"
 #: controller.py:172
 #, python-brace-format
 msgid "{entries} archivo(s) · doble clic para presentar"
-msgstr "{entries} fichier(s) • double-clic pour envoyer"
+msgstr "{entries} fichier(s) • double-clic pour placer"
 
 #: controller.py:190
 msgid "Nombre de amiibo"
