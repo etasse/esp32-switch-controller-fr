@@ -1,0 +1,228 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-10 09:57-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: controller.py:33 controller.py:325
+msgid "PC → ESP32: desconectado"
+msgstr ""
+
+#: controller.py:34 controller.py:326
+msgid "Switch: estado desconocido"
+msgstr ""
+
+#: controller.py:35
+msgid "Archivo presentado: estado desconocido"
+msgstr ""
+
+#: controller.py:36 controller.py:327
+msgid "Conecta el ESP32 para presentar un amiibo."
+msgstr ""
+
+#: controller.py:37
+msgid "Selecciona una carpeta con archivos .bin"
+msgstr ""
+
+#: controller.py:40
+msgid "ESP32 · Mando y biblioteca amiibo"
+msgstr ""
+
+#: controller.py:47
+msgid "Puerto"
+msgstr ""
+
+#: controller.py:50
+msgid "Buscar puertos"
+msgstr ""
+
+#: controller.py:51
+msgid "Conectar"
+msgstr ""
+
+#: controller.py:53
+msgid "Desconectar"
+msgstr ""
+
+#: controller.py:61
+msgid "Mando"
+msgstr ""
+
+#: controller.py:77
+msgid "Soltar / centrar"
+msgstr ""
+
+#: controller.py:80
+msgid ""
+"Flechas: cruceta · Z/X: B/A · Q/W: L/R\n"
+"Al escribir o salir de la ventana se liberan los controles."
+msgstr ""
+
+#: controller.py:83
+msgid "Biblioteca amiibo"
+msgstr ""
+
+#: controller.py:87
+msgid "Elegir carpeta…"
+msgstr ""
+
+#: controller.py:88
+msgid "Actualizar"
+msgstr ""
+
+#: controller.py:90
+msgid "Buscar por nombre, archivo o subcarpeta"
+msgstr ""
+
+#: controller.py:96
+msgid "Nombre"
+msgstr ""
+
+#: controller.py:97
+msgid "Ruta del archivo"
+msgstr ""
+
+#: controller.py:110
+msgid "Presentar"
+msgstr ""
+
+#: controller.py:112
+msgid "Retirar"
+msgstr ""
+
+#: controller.py:114
+msgid "Volver a presentar"
+msgstr ""
+
+#: controller.py:116
+msgid "Cambiar nombre…"
+msgstr ""
+
+#: controller.py:117
+msgid "Doble clic para presentar. Cambiar nombre no modifica el .bin."
+msgstr ""
+
+#: controller.py:120
+msgid ""
+"Presentado significa cargado en el ESP32; no confirma una lectura del "
+"juego."
+msgstr ""
+
+#: controller.py:122
+msgid "Actividad"
+msgstr ""
+
+#: controller.py:142
+msgid "No se pudieron guardar las preferencias: "
+msgstr ""
+
+#: controller.py:149
+msgid "Instala pyserial: python -m pip install -r pc/requirements.txt"
+msgstr ""
+
+#: controller.py:172
+#, python-brace-format
+msgid "{entries} archivo(s) · doble clic para presentar"
+msgstr ""
+
+#: controller.py:190
+msgid "Nombre de amiibo"
+msgstr ""
+
+#: controller.py:190
+msgid "Nombre visible (vacío restaura el original):"
+msgstr ""
+
+#: controller.py:228
+msgid "estado desconocido"
+msgstr ""
+
+#: controller.py:230
+msgid "ninguno"
+msgstr ""
+
+#: controller.py:234
+msgid "hay un archivo en el ESP32 (nombre desconocido)"
+msgstr ""
+
+#: controller.py:235
+msgid "Archivo presentado: "
+msgstr ""
+
+#: controller.py:239
+msgid "Listo. Abre la función amiibo del juego y presenta un archivo."
+msgstr ""
+
+#: controller.py:290
+msgid "PC → ESP32: esperando respuesta…"
+msgstr ""
+
+#: controller.py:297
+msgid "Conexión: "
+msgstr ""
+
+#: controller.py:302
+msgid "Conecta primero el ESP32."
+msgstr ""
+
+#: controller.py:312
+msgid "Error serie: "
+msgstr ""
+
+#: controller.py:341
+msgid "PC → ESP32: conectado"
+msgstr ""
+
+#: controller.py:346
+msgid "conectada"
+msgstr ""
+
+#: controller.py:346
+msgid "desconectada"
+msgstr ""
+
+#: controller.py:351
+msgid "Error del ESP32"
+msgstr ""
+
+#: controller.py:365
+msgid "Conexión interrumpida: "
+msgstr ""
+
+#: controller.py:371
+msgid "Respuesta serie incompleta o inválida."
+msgstr ""
+
+#: controller.py:385
+#, python-brace-format
+msgid ""
+"Sin confirmación de {kind} #{seq}. Consulta el archivo presentado antes "
+"de intentarlo de nuevo."
+msgstr ""
+
+#: controller.py:390
+#, python-brace-format
+msgid "Sin confirmación de {kind} #{seq}; consultando el estado actual."
+msgstr ""
+
+#: controller.py:394
+msgid "Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto."
+msgstr ""
+
+#: controller.py:405 controller.py:406
+msgid "Error: "
+msgstr ""
+

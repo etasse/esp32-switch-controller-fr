@@ -1,0 +1,234 @@
+# English translations for esp32-switch-controller
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the esp32-switch-controller project.
+# FIRST AUTHOR github.com/JereDev-Source, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: esp32-switch-controller 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-10 09:57-0500\n"
+"PO-Revision-Date: 2026-12-10 10:02-0500\n"
+"Last-Translator: github.com/etasse\n"
+"Language: en\n"
+"Language-Team: en github.com/etasse\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: controller.py:33 controller.py:325
+msgid "PC → ESP32: desconectado"
+msgstr "PC → ESP32: disconnected"
+
+#: controller.py:34 controller.py:326
+msgid "Switch: estado desconocido"
+msgstr "Switch: disconnected"
+
+#: controller.py:35
+msgid "Archivo presentado: estado desconocido"
+msgstr "Amiibo Library: disconnected"
+
+#: controller.py:36 controller.py:327
+msgid "Conecta el ESP32 para presentar un amiibo."
+msgstr "Connect the ESP32 to push an amiibo."
+
+#: controller.py:37
+msgid "Selecciona una carpeta con archivos .bin"
+msgstr "Select a .bin file from the library"
+
+#: controller.py:40
+msgid "ESP32 · Mando y biblioteca amiibo"
+msgstr "ESP32 • Controller and amiibo library"
+
+#: controller.py:47
+msgid "Puerto"
+msgstr "COM Port"
+
+#: controller.py:50
+msgid "Buscar puertos"
+msgstr "Refresh"
+
+#: controller.py:51
+msgid "Conectar"
+msgstr "Link"
+
+#: controller.py:53
+msgid "Desconectar"
+msgstr "Unlink"
+
+#: controller.py:61
+msgid "Mando"
+msgstr "Controller"
+
+#: controller.py:77
+msgid "Soltar / centrar"
+msgstr "Reset and Center"
+
+#: controller.py:80
+msgid ""
+"Flechas: cruceta · Z/X: B/A · Q/W: L/R\n"
+"Al escribir o salir de la ventana se liberan los controles."
+msgstr ""
+"Arrows: ▲▼◄ ►  •  Z/X: [B]/[A]  •  Q/W: [L]/[R]\n"
+"Any input outside the window will release controls."
+
+#: controller.py:83
+msgid "Biblioteca amiibo"
+msgstr "Amiibo library"
+
+#: controller.py:87
+msgid "Elegir carpeta…"
+msgstr "Select a folder…"
+
+#: controller.py:88
+msgid "Actualizar"
+msgstr "Update"
+
+#: controller.py:90
+msgid "Buscar por nombre, archivo o subcarpeta"
+msgstr "Search by ID, filename or subfolder"
+
+#: controller.py:96
+msgid "Nombre"
+msgstr "ID"
+
+#: controller.py:97
+msgid "Ruta del archivo"
+msgstr "Path"
+
+#: controller.py:110
+msgid "Presentar"
+msgstr "Push"
+
+#: controller.py:112
+msgid "Retirar"
+msgstr "Remove"
+
+#: controller.py:114
+msgid "Volver a presentar"
+msgstr "Remove and push"
+
+#: controller.py:116
+msgid "Cambiar nombre…"
+msgstr "Change ID…"
+
+#: controller.py:117
+msgid "Doble clic para presentar. Cambiar nombre no modifica el .bin."
+msgstr "Double-click to push. Renaming does not modify the .bin file."
+
+#: controller.py:120
+msgid ""
+"Presentado significa cargado en el ESP32; no confirma una lectura del "
+"juego."
+msgstr "Pushing means the file is sent to the ESP32, the file may not"
+" have been read by the console."
+
+#: controller.py:122
+msgid "Actividad"
+msgstr "Activity"
+
+#: controller.py:142
+msgid "No se pudieron guardar las preferencias: "
+msgstr "Preferences could not be saved: "
+
+#: controller.py:149
+msgid "Instala pyserial: python -m pip install -r pc/requirements.txt"
+msgstr "To install pyserial: python -m pip install -r pc/requirements.txt"
+
+#: controller.py:172
+#, python-brace-format
+msgid "{entries} archivo(s) · doble clic para presentar"
+msgstr "{entries} file(s) • double-click to push"
+
+#: controller.py:190
+msgid "Nombre de amiibo"
+msgstr "Change amiibo ID"
+
+#: controller.py:190
+msgid "Nombre visible (vacío restaura el original):"
+msgstr "New ID (blank to restore original ID):"
+
+#: controller.py:228
+msgid "estado desconocido"
+msgstr "disconnected"
+
+#: controller.py:230
+msgid "ninguno"
+msgstr "none"
+
+#: controller.py:234
+msgid "hay un archivo en el ESP32 (nombre desconocido)"
+msgstr "file present on the ESP32 (ID unknown)"
+
+#: controller.py:235
+msgid "Archivo presentado: "
+msgstr "Pushed file: "
+
+#: controller.py:239
+msgid "Listo. Abre la función amiibo del juego y presenta un archivo."
+msgstr "Ready. Use the game's amiibo function to use the pushed file."
+
+#: controller.py:290
+msgid "PC → ESP32: esperando respuesta…"
+msgstr "PC → ESP32: waiting for response…"
+
+#: controller.py:297
+msgid "Conexión: "
+msgstr "Connected: "
+
+#: controller.py:302
+msgid "Conecta primero el ESP32."
+msgstr "Connect to the ESP32 first."
+
+#: controller.py:312
+msgid "Error serie: "
+msgstr "Serial error: "
+
+#: controller.py:341
+msgid "PC → ESP32: conectado"
+msgstr "PC → ESP32: connected"
+
+#: controller.py:346
+msgid "conectada"
+msgstr "connected"
+
+#: controller.py:346
+msgid "desconectada"
+msgstr "disconnected"
+
+#: controller.py:351
+msgid "Error del ESP32"
+msgstr "ESP32 error"
+
+#: controller.py:365
+msgid "Conexión interrumpida: "
+msgstr "Connection interrupted: "
+
+#: controller.py:371
+msgid "Respuesta serie incompleta o inválida."
+msgstr "Serial response invalid or incomplete."
+
+#: controller.py:385
+#, python-brace-format
+msgid ""
+"Sin confirmación de {kind} #{seq}. Consulta el archivo presentado antes "
+"de intentarlo de nuevo."
+msgstr ""
+"No confirmation for {kind} #{seq}. Check the pushed file"
+" and try again."
+
+#: controller.py:390
+#, python-brace-format
+msgid "Sin confirmación de {kind} #{seq}; consultando el estado actual."
+msgstr "No confirmation for {kind} #{seq}; check the current state."
+
+#: controller.py:394
+msgid "Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto."
+msgstr "No response from @PC controller for 3 seconds.  Reconnect COM port."
+
+#: controller.py:405 controller.py:406
+msgid "Error: "
+msgstr "Error: "
+

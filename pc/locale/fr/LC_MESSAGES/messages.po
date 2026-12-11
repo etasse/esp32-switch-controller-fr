@@ -1,0 +1,234 @@
+# French translations for esp32-switch-controller
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the esp32-switch-controller project.
+# FIRST AUTHOR github.com/JereDev-Source, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: esp32-switch-controller 0.1.0\n"
+"Report-Msgid-Bugs-To: github.com/etasse\n"
+"POT-Creation-Date: 2026-12-10 09:57-0500\n"
+"PO-Revision-Date: 2026-12-10 10:02-0500\n"
+"Last-Translator: github.com/etasse\n"
+"Language: fr\n"
+"Language-Team: fr github.com/etasse\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: controller.py:33 controller.py:325
+msgid "PC → ESP32: desconectado"
+msgstr "PC → ESP32: déconnecté"
+
+#: controller.py:34 controller.py:326
+msgid "Switch: estado desconocido"
+msgstr "Switch: déconnecté"
+
+#: controller.py:35
+msgid "Archivo presentado: estado desconocido"
+msgstr "Bibliothèque amiibo: déconnecté"
+
+#: controller.py:36 controller.py:327
+msgid "Conecta el ESP32 para presentar un amiibo."
+msgstr "Connecter le ESP32 pour envoyer un amiibo."
+
+#: controller.py:37
+msgid "Selecciona una carpeta con archivos .bin"
+msgstr "Sélectionnez un fichier .bin de la bibliothèque"
+
+#: controller.py:40
+msgid "ESP32 · Mando y biblioteca amiibo"
+msgstr "ESP32 • Manette et bibliothèque amiibo"
+
+#: controller.py:47
+msgid "Puerto"
+msgstr "Port série"
+
+#: controller.py:50
+msgid "Buscar puertos"
+msgstr "Rafraichir"
+
+#: controller.py:51
+msgid "Conectar"
+msgstr "Connexion"
+
+#: controller.py:53
+msgid "Desconectar"
+msgstr "Déconnexion"
+
+#: controller.py:61
+msgid "Mando"
+msgstr "Manette"
+
+#: controller.py:77
+msgid "Soltar / centrar"
+msgstr "Remise à zéro et recentrer"
+
+#: controller.py:80
+msgid ""
+"Flechas: cruceta · Z/X: B/A · Q/W: L/R\n"
+"Al escribir o salir de la ventana se liberan los controles."
+msgstr ""
+"Flèches: ▲▼◄ ►  •  Z/X: [B]/[A]  •  Q/W: [L]/[R]\n"
+"Toute entrée hors de la fenêtre désactive le focus."
+
+#: controller.py:83
+msgid "Biblioteca amiibo"
+msgstr "Bibliothèque amiibo"
+
+#: controller.py:87
+msgid "Elegir carpeta…"
+msgstr "Choisir un dossier…"
+
+#: controller.py:88
+msgid "Actualizar"
+msgstr "Mise à jour"
+
+#: controller.py:90
+msgid "Buscar por nombre, archivo o subcarpeta"
+msgstr "Recheche par ID, fichier ou sous-répertoire"
+
+#: controller.py:96
+msgid "Nombre"
+msgstr "ID"
+
+#: controller.py:97
+msgid "Ruta del archivo"
+msgstr "Chemin"
+
+#: controller.py:110
+msgid "Presentar"
+msgstr "Placer"
+
+#: controller.py:112
+msgid "Retirar"
+msgstr "Retirer"
+
+#: controller.py:114
+msgid "Volver a presentar"
+msgstr "Retirer et replacer"
+
+#: controller.py:116
+msgid "Cambiar nombre…"
+msgstr "Changer l'ID…"
+
+#: controller.py:117
+msgid "Doble clic para presentar. Cambiar nombre no modifica el .bin."
+msgstr "Double-clic pour placer. Renommer ne modifie pas le fichier .bin."
+
+#: controller.py:120
+msgid ""
+"Presentado significa cargado en el ESP32; no confirma una lectura del "
+"juego."
+msgstr "Placer veut dire que le fichier est transmis au ESP32, le fichier "
+" n'est pas nécéssairement reçu par la console."
+
+#: controller.py:122
+msgid "Actividad"
+msgstr "Activité"
+
+#: controller.py:142
+msgid "No se pudieron guardar las preferencias: "
+msgstr "Les préférences n'ont pu être sauvegardées: "
+
+#: controller.py:149
+msgid "Instala pyserial: python -m pip install -r pc/requirements.txt"
+msgstr "Pour installer pyserial: python -m pip install -r pc/requirements.txt"
+
+#: controller.py:172
+#, python-brace-format
+msgid "{entries} archivo(s) · doble clic para presentar"
+msgstr "{entries} fichier(s) • double-clic pour envoyer"
+
+#: controller.py:190
+msgid "Nombre de amiibo"
+msgstr "Changer l'ID de l'amiibo"
+
+#: controller.py:190
+msgid "Nombre visible (vacío restaura el original):"
+msgstr "Nouvel ID (vide pour restorer l'ID original):"
+
+#: controller.py:228
+msgid "estado desconocido"
+msgstr "déconnecté"
+
+#: controller.py:230
+msgid "ninguno"
+msgstr "aucun"
+
+#: controller.py:234
+msgid "hay un archivo en el ESP32 (nombre desconocido)"
+msgstr "un fichier est présent sur le ESP32 (ID inconnu)"
+
+#: controller.py:235
+msgid "Archivo presentado: "
+msgstr "Amiibo placé: "
+
+#: controller.py:239
+msgid "Listo. Abre la función amiibo del juego y presenta un archivo."
+msgstr "Prêt. Utiliser la fonction amiibo du jeu pour utiliser le fichier envoyé."
+
+#: controller.py:290
+msgid "PC → ESP32: esperando respuesta…"
+msgstr "PC → ESP32: attente de la réponse…"
+
+#: controller.py:297
+msgid "Conexión: "
+msgstr "Connexion: "
+
+#: controller.py:302
+msgid "Conecta primero el ESP32."
+msgstr "Une connection au ESP32 est requise."
+
+#: controller.py:312
+msgid "Error serie: "
+msgstr "Erreur série: "
+
+#: controller.py:341
+msgid "PC → ESP32: conectado"
+msgstr "PC → ESP32: connexion"
+
+#: controller.py:346
+msgid "conectada"
+msgstr "connecté"
+
+#: controller.py:346
+msgid "desconectada"
+msgstr "déconnecté"
+
+#: controller.py:351
+msgid "Error del ESP32"
+msgstr "Erreur du ESP32"
+
+#: controller.py:365
+msgid "Conexión interrumpida: "
+msgstr "Connection interrompue: "
+
+#: controller.py:371
+msgid "Respuesta serie incompleta o inválida."
+msgstr "Réponse port série invalide or incomplète."
+
+#: controller.py:385
+#, python-brace-format
+msgid ""
+"Sin confirmación de {kind} #{seq}. Consulta el archivo presentado antes "
+"de intentarlo de nuevo."
+msgstr ""
+"Pas de confirmation pour {kind} #{seq}. Vérifier le fichier envoyé"
+" et recommencer."
+
+#: controller.py:390
+#, python-brace-format
+msgid "Sin confirmación de {kind} #{seq}; consultando el estado actual."
+msgstr "Pas de confirmation pour {kind} #{seq}; vérifier les connexions."
+
+#: controller.py:394
+msgid "Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto."
+msgstr "Pas de réponse du @PC controlleur après 3 secondes.  Reconnexion du port série."
+
+#: controller.py:405 controller.py:406
+msgid "Error: "
+msgstr "Erreur: "
+

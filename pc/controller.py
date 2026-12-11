@@ -77,8 +77,8 @@ class App:
         ttk.Button(controls, text=_("Soltar / centrar"), command=self.release_all).grid(
             row=8, column=0, columnspan=3, sticky="ew", pady=10)
         ttk.Button(controls, text="L + R", command=self.grip).grid(row=8, column=3, columnspan=2)
-        ttk.Label(controls, text=_("Flechas: cruceta · Z/X: B/A · Q/W: L/R\n")
-                  _("Al escribir o salir de la ventana se liberan los controles."),
+        ttk.Label(controls, text=_("Flechas: cruceta · Z/X: B/A · Q/W: L/R\n" 
+                  "Al escribir o salir de la ventana se liberan los controles."),
                   wraplength=340).grid(row=9, column=0, columnspan=5, sticky="w")
         browser = ttk.LabelFrame(panels, text=_("Biblioteca amiibo"), padding=8)
         browser.grid(row=0, column=1, sticky="nsew")
@@ -169,7 +169,7 @@ class App:
                              values=(self.library.name(path), self.library.relative_path(path)))
             if path == previous:
                 self.tree.selection_set(iid)
-        self.count.set(f"{len(entries)}" _("archivo(s) · doble clic para presentar") )
+        self.count.set(_("{entries} archivo(s) · doble clic para presentar").format(entries=len(entries)) )
         self.update_buttons()
 
     def choose_folder(self):
@@ -333,7 +333,7 @@ class App:
         pending = self.pending.pop(reply["id"], None)
         if pending is None:
             return
-        kind, _, callback = pending
+        kind, _unused, callback = pending
         self.last_reply = time.monotonic()
         if kind in ("load", "unload"):
             self.append(f"PC ← {kind} #{reply['id']}: " + ("OK" if reply.get("ok") else "ERROR"))
@@ -343,7 +343,7 @@ class App:
         if self.connected and not connected:
             self.release_all()
         self.connected = connected
-        self.switch_status.set("Switch: " + (_("conectada") if connected else _("desconectada")))
+        self.switch_status.set("Switch: " + (_("conectada") if connected else (_("desconectada"))))
         self.presenter.observe(reply)
         if callback:
             callback(reply)
@@ -382,21 +382,21 @@ class App:
             if callback:
                 # Do not blindly retry NFC commands: the first may have succeeded.
                 # Abort this workflow and obtain the current device state instead.
-                callback({"ok": False, "message": _("Sin confirmación de") f"{kind} #{seq}. ")
-                          _("Consulta el archivo presentado antes de intentarlo de nuevo.")})
+                callback({"ok": False, "message": _("Sin confirmación de {kind} #{seq}. "
+                          "Consulta el archivo presentado antes de intentarlo de nuevo.").format(kind=kind,seq=seq)})
                 if self.link:
                     self.send({"cmd": "status"})
             elif now - self.last_retry_log > 2:
-                self.append(_("Sin confirmación de") f"{kind} #{seq};" _("consultando el estado actual."))
+                self.append(_("Sin confirmación de {kind} #{seq}; consultando el estado actual.").format(kind=kind,seq=seq))
                 self.last_retry_log = now
         if self.link and now - self.last_reply > 3:
             self.disconnect()
             self.show_error(_("Sin respuestas de control @PC durante 3 segundos. Reconecta el puerto."))
         if self.link:
-            if self.connected and not any(kind == "state" for kind, _, _ in self.pending.values()):
+            if self.connected and not any(kind == "state" for kind, _unused, _values in self.pending.values()):
                 self.send(dict(cmd="state", **state_for(self.pressed, self.axes)))
             elif (not self.connected and now - self.last_status >= 0.5
-                  and not any(kind == "status" for kind, _, _ in self.pending.values())):
+                  and not any(kind == "status" for kind, _unused, _values in self.pending.values())):
                 self.send({"cmd": "status"})
                 self.last_status = now
         self.tick_id = self.root.after(50, self.tick)
@@ -421,7 +421,12 @@ class App:
 
 
 if __name__ == "__main__":
+    import locale
+    from pathlib import Path
+    lang_code, _ignored = locale.getlocale()
+    lang_id = lang_code[:2].lower()
+    LOCALE_DIR = Path(__file__).resolve().parent / "locale"
+    gettext.translation("messages", localedir=str(LOCALE_DIR), languages=[lang_id], fallback=True).install()
     root = tk.Tk()
-    gettext.install(root)
     App(root)
     root.mainloop()

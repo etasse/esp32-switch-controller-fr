@@ -17,7 +17,7 @@ if /i "%~1"=="--check" (
     "%GUI_PYTHON%" -c "import sys, tkinter as tk, serial; r=tk.Tk(); r.withdraw(); r.destroy(); print('GUI ready: ' + sys.executable)"
     exit /b
 )
-"%GUI_PYTHON%" "%~dp0controller.py"
+START /B "%GUI_PYTHON%" "%~dp0controller.py"
 exit /b %errorlevel%
 
 :candidate
